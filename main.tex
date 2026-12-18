@@ -1,9 +1,21 @@
 % !TEX program = xelatex
-\documentclass[a4paper, 12pt]{report}
+\documentclass[a4paper,12pt]{report}
+
 \usepackage{fontspec}
 \usepackage{xeCJK}
-\setCJKmainfont[AutoFakeBold=2, AutoFakeSlant=0.2]{標楷體}
-\setCJKmonofont[AutoFakeBold=2, AutoFakeSlant=0.2]{SimSun}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm,headheight=15pt]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+
+\setCJKmainfont[AutoFakeBold=2,AutoFakeSlant=0.2]{標楷體}
+\setCJKmonofont[AutoFakeBold=2,AutoFakeSlant=0.2]{SimSun}
 \setmainfont{Times New Roman}
 \XeTeXlinebreaklocale "zh"
 \XeTeXlinebreakskip = 0pt plus 1pt
@@ -22,12 +34,59 @@
 \renewcommand*{\l@subsection}[2]{\@dottedtocline{2}{3.8em}{4em}{#1}{#2}}
 \makeatother
 
-\title{從 TeX 到 LaTeX：理解數位排版的起點}
-\author{LaTeX 教學講義}
-\date{\today}
+\definecolor{codegray}{RGB}{246,246,246}
+\lstdefinestyle{examcode}{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{codegray},
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny,
+  numbersep=8pt,
+  breaklines=true,
+  captionpos=b,
+  keywordstyle=\bfseries,
+  showstringspaces=false
+}
+
+\hypersetup{
+  unicode=true,
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue,
+  pdftitle={機器學習：專業排版與設計期末考題},
+  pdfauthor={曾彥綸、小李}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{專業排版與設計期末考題}
+\fancyhead[R]{機器學習}
+\fancyfoot[C]{\thepage}
+\setlength{\headsep}{18pt}
 
 \begin{document}
-\maketitle
+\begin{titlepage}
+  \centering
+  \vspace*{1.2cm}
+  {\Huge\bfseries 專業排版與設計期末考題\par}
+  \vspace{1cm}
+  {\LARGE 國際期刊論文排版設計\par}
+  \vspace{0.5cm}
+  {\Large Article Title：機器學習\par}
+  \vfill
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{p{0.12\textwidth}p{0.32\textwidth}p{0.12\textwidth}p{0.30\textwidth}}
+    \textbf{座號} & & \textbf{班級} & 資管三C\\
+    \textbf{學號} & 413630152 & \textbf{姓名} & 曾彥綸\\
+  \end{tabular}
+  \vfill
+  {\large November 13, 2026\par}
+  \vspace{1cm}
+\end{titlepage}
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
 \tableofcontents
+\clearpage
 \input{chap1/chap1.tex}
 \end{document}

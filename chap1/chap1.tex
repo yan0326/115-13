@@ -1,98 +1,159 @@
-\chapter{認識 LaTeX：從排版問題開始}
+\chapter{國際期刊論文排版設計}
 
-本章先從數位排版的需求出發，認識 TeX 的起源、LaTeX 所扮演的角色，並釐清初學者常遇到的幾個疑問。讀完本章後，你不必背誦歷史細節；更重要的是理解「內容」與「排版規則」如何分工，以及什麼情況適合使用 LaTeX。
+本文件以國際期刊論文版面為參考，使用 XeLaTeX 排版「機器學習」專題研究成果。第一作者為曾彥綸，學號 413630152；第二作者為專題組員小李。文件包含題目說明、作答要求、圖表、程式碼與排版流程，並移除論文右側行號。
 
-\section{一套為精確排版而生的系統}
+\section{題目說明}
 
-\subsection{Knuth、排版與 TeX}
+請使用期末考題指定的文件版面與作答規則，完成中文期刊論文排版。Article Title 為專題中文名稱「機器學習」；作者資訊、作者註腳、圖表與程式碼區塊均需與期末考題要求一致。成品需可由 XeLaTeX 正常編譯為 PDF，且文件具有清楚的章節層次與目錄。
 
-TeX 的誕生和一本大型計算機科學著作的排版經驗有關。美國計算機科學家 Donald E. Knuth 在整理《The Art of Computer Programming》（常縮寫為 TAOCP）時，對當時印刷成品的數學公式與版面品質不滿意，於是著手設計一套能細緻控制字距、行距與符號位置的排版系統。TeX 的開發始於 1970 年代末，後續版本逐步成熟，成為學術出版與技術文件的重要工具。
-
-TeX 的特色不只是「把文字變成 PDF」。它會依據文字、字型與版面規則計算斷行和頁面配置；數學公式、表格或特殊符號也能按照一致的規則排版。作者可以描述要呈現的內容與結構，再由排版系統處理大量細節。
-
-TAOCP 是 Knuth 長期撰寫的演算法與程式設計著作。它在這段歷史中扮演的是催化劑：大型、含大量數學內容的書籍，讓精確排版問題變得格外明顯。學習 LaTeX 並不需要先讀完 TAOCP，也不需要先成為數學或計算機專家。
-
-\subsection{從精密控制到方便寫作}
-
-TeX 本身提供非常有彈性的低階控制能力；若每篇文章都直接從細節開始指定，寫作會變得繁瑣。LaTeX 建立在 TeX 之上，提供較高階的文件結構與命令，例如章節、標題、清單、交互參照與參考文獻。作者可以寫出「這是章節標題」或「這裡引用一筆文獻」，再由文件類別和套件決定整體呈現方式。
-
-可以用分工來理解兩者：TeX 提供排版引擎和底層能力，LaTeX 則提供一套常用的文件規則，讓作者較容易組織內容。這並不表示排版細節永遠不能調整，而是先有合理的一致預設，需要時再逐步修改。
-
-\section{LaTeX 文件如何變成成品}
-
-LaTeX 文件通常以純文字的 \texttt{.tex} 檔保存。編輯器負責撰寫原始碼，XeLaTeX 等編譯程式讀取原始碼、套用排版規則，最後產生 PDF。編譯過程也可能建立輔助檔案，用來記錄目錄、頁碼或交互參照等資訊。
-
-\begin{center}
-原始碼（.tex）\quad $\longrightarrow$\quad XeLaTeX 編譯\quad $\longrightarrow$\quad PDF
-\end{center}
-
-這種工作方式和直接在頁面上拖曳文字方塊不同。原始碼中可以清楚看出標題層級、段落、公式及引用關係；同一份內容也能套用不同的文件類別或樣式。文件越長、結構越明確，這種分離通常越有幫助。
-
-以下是一個精簡的繁體中文文件骨架。它使用 XeLaTeX，並以 xeCJK 設定中文排版；字型名稱必須是目前電腦已安裝、且 XeLaTeX 能找到的字型。
-
-\begin{verbatim}
-\documentclass[a4paper,12pt]{article}
-\usepackage{fontspec}
-\usepackage{xeCJK}
-\setCJKmainfont{SimSun}
-\setmainfont{Times New Roman}
-\XeTeXlinebreaklocale "zh"
-\XeTeXlinebreakskip = 0pt plus 1pt
-
-\title{第一份中文文件}
-\author{作者姓名}
-\date{\today}
-
-\begin{document}
-\maketitle
-這是一段繁體中文。
-\end{document}
-\end{verbatim}
-
-這個例子展示的是文件的基本組成，不是唯一寫法。不同課程、期刊或出版單位可能會使用不同的文件類別與套件；只要掌握內容結構，就能再依需求調整外觀。
-
-\section{初學者常見的幾個疑問}
-
-\subsection{一定要使用特定作業系統嗎？}
-
-不需要。TeX 發行版與 LaTeX 編輯工具可在 Windows、macOS 與 Linux 等平台使用，也有線上編輯與編譯服務。不同平台的安裝步驟、字型名稱和可用套件可能不同，但文件原始碼通常可以在平台之間移動。若文件指定了特定字型，其他電腦也必須有該字型，或由作者改用可用的替代字型。
-
-\subsection{LaTeX 已經過時了嗎？}
-
-不能只用「新」或「舊」判斷工具是否合適。LaTeX 仍持續維護，並廣泛用於數學、科學、工程及技術文件，也能用於書籍、講義和一般長篇文件。另一方面，簡短且以視覺拖曳為主的文件，使用一般文書軟體可能更直接。選擇工具時，應考慮文件結構、公式需求、協作方式、出版規格與維護成本。
-
-\subsection{LaTeX 是所見即所得嗎？}
-
-傳統工作流程通常是先編輯原始碼，再編譯並檢視 PDF，因此不是每個字元一輸入就立刻呈現在最終頁面上。這種方式常被概括為「所想即所得」：作者描述文件的結構和內容，排版系統依規則產生結果。現代編輯器可以同時顯示預覽，讓修改與檢查更方便；不過預覽並不改變「編輯來源、編譯成品」的基本流程。
-
-\subsection{它很難學，而且只能排數學嗎？}
-
-LaTeX 有自己的命令語法，因此剛開始需要熟悉反斜線、括號、環境與編譯錯誤訊息。初期不必追求一次學會所有套件；從標題、段落、清單、公式和引用等常見需求開始，逐步累積即可。它以數學排版聞名，但並不限於數學文章，也可用於報告、講義、書籍與結構化技術文件。
-
-\section{本課程從哪裡開始}
-
-本課程會先練習建立文件、編譯與檢查 PDF，接著逐步加入標題、段落、清單、表格、圖片與公式。遇到中文時，除了原始碼內容，也要注意編譯引擎、字型是否安裝，以及中文斷行設定。這些因素會共同影響最終輸出。
-
-初學階段可以先建立三個習慣：
-\begin{enumerate}
-    \item 將內容與格式命令分清楚，讓文件結構容易閱讀。
-    \item 每次完成一小段修改就編譯，依錯誤訊息定位問題。
-    \item 檢查 PDF 成品，而不只確認原始碼看起來合理。
+兩位作者之資料如下：
+\begin{enumerate}[leftmargin=*]
+  \item 第一作者：曾彥綸，淡江大學資訊管理學系，louis808352@gmail.com。
+  \item 第二作者：小李，淡江大學資訊管理學系，yunn@gmail.com。
 \end{enumerate}
 
-\subsection*{本章回顧}
+本研究以機器學習方法處理結構化資料，從資料蒐集、前處理、特徵建立、模型訓練到成效評估，建立可重現且可說明的研究流程。本文重點不只在展示模型準確率，也在於說明 LaTeX 如何維持學術文件的版面一致性、交互參照與長期維護能力。
 
-TeX 回應的是精確排版的需求；LaTeX 則在 TeX 的能力之上提供較方便的文件結構。作者以原始碼描述內容，編譯程式依規則產生 PDF。LaTeX 是否適合某份文件，取決於文件的結構與工作流程，而不是單看它是否以公式排版聞名。
+\section{作答要求}
 
-\subsection*{思考與討論}
+\subsection{文章標題與作者資料}
 
-\begin{enumerate}
-    \item TeX 與 LaTeX 分別負責什麼？請用自己的話說明兩者的分工。
-    \item 如果一份文件需要大量公式、章節與交互參照，使用 LaTeX 可能有哪些好處？
-    \item 在另一台電腦編譯含中文的文件時，除了原始碼之外，還應確認哪些環境條件？
+Article Title 已設定為「機器學習」。第一作者姓名為曾彥綸，第二作者姓名為小李。作者註腳一內容為「淡江大學資訊管理學系；louis808352@gmail.com」，作者註腳二內容為「淡江大學資訊管理學系；yunn@gmail.com」。這些資料也可在主檔中統一維護，以降低後續修訂不同步的風險。
+
+\subsection{圖片與圖說}
+
+以下兩張圖片均放置淡江大學 Logo 圖像，示範期刊論文中圖形與說明文字的版面配置。實際繳交時應將圖檔替換為最高解析度的正式校徽；目前的文字圖框可作為暫代圖，確保模板不依賴外部網路也能編譯。
+
+\begin{figure}[htbp]
+  \centering
+  \fbox{\begin{minipage}{0.52\textwidth}
+    \centering
+    \vspace{0.35cm}
+    \textbf{TKU}\par
+    \vspace{0.15cm}
+    淡江大學\par
+    \vspace{0.35cm}
+  \end{minipage}}
+  \caption{淡江大學 Logo（Fig1 暫代圖框）}
+  \label{fig:tku1}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \fbox{\begin{minipage}{0.52\textwidth}
+    \centering
+    \vspace{0.35cm}
+    \textbf{TKU}\par
+    \vspace{0.15cm}
+    TAMKANG UNIVERSITY\par
+    \vspace{0.35cm}
+  \end{minipage}}
+  \caption{淡江大學 Logo（Fig2 暫代圖框）}
+  \label{fig:tku2}
+\end{figure}
+
+圖~\ref{fig:tku1} 與圖~\ref{fig:tku2} 展示相同的校徽區塊可在不同章節中重複使用。期刊文章應使用向量圖或高解析度點陣圖，避免放大後模糊；圖說應簡潔說明圖中重點。
+
+\subsection{市場焦點表格}
+
+表~\ref{tab:market} 顯示指定的市場焦點資料。表格採用規則與列線組合，數字欄位靠右對齊，文字欄位靠左對齊，方便讀者快速比較漲跌幅與最新價。
+
+\begin{table}[htbp]
+  \centering
+  \caption{市場焦點}
+  \label{tab:market}
+  \begin{tabularx}{0.98\textwidth}{>{\centering\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{2cm}>{\raggedleft\arraybackslash}p{1.7cm}>{\raggedleft\arraybackslash}p{2cm}}
+    \toprule
+    時間 & 名稱 & 最新價 & 漲跌 & 漲跌％\\
+    \midrule
+    12/11 & 台積電 & 2,010.00 & -100 & -4.74％\\
+    12/12 & 台積電 ADR & 330.97 & +6.71 & +2.07％\\
+    12/12 & 輝達 & 127.530 & +1.96 & +1.56％\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+表格列名的順序依序為時間、名稱、最新價、漲跌與漲跌％，所有數值皆以原題提供資料為準。
+
+\subsection{XeLaTeX 與行號移除}
+
+本文使用 \texttt{xelatex} 編譯，以支援標楷體等繁體中文字型。右側行號並未由套件產生；若學校提供的 MDPI 模板原本包含行號區塊，應移除模板中的 \texttt{lineno} 套件、行號環境或右側欄位設定。本作答版本未啟用行號功能，因此 PDF 右側不應出現編號。
+
+編譯流程可分為：建立或修改原始碼、執行兩輪 XeLaTeX、檢查目錄與交互參照、再檢視 PDF 頁面。此流程可在 VS Code 中搭配外部編譯指令執行。
+
+\subsection{LaTeX 程式碼排版}
+
+若文件包含程式碼，建議使用 \texttt{listings} 套件，使行號自動產生、長行可換行，並可設定程式語言與視覺樣式。以下範例為機器學習資料前處理流程：
+
+\begin{lstlisting}[style=examcode,language=Python,caption={資料前處理與模型訓練範例}]
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+
+# Load and split the dataset
+data = pd.read_csv("training.csv")
+X = data.drop(columns=["label"])
+y = data["label"]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+\end{lstlisting}
+
+程式碼區塊會自動顯示左側行號，與 PDF 論文右側行號不同。這項設定符合附註中「使用 \texttt{listings} 套件排版程式碼」的建議。
+
+\section{排版與發表流程}
+
+國際期刊論文的排版工作可分為內容層、結構層與版面層。內容層負責標題、摘要、段落與參考資料；結構層負責章節、圖表、公式與交互參照；版面層則負責字型、頁邊距、標題樣式與頁首頁尾。三層分工使原始碼較容易維護，也能由同一份內容產出一致的 PDF。
+
+建議依序完成以下工作：
+\begin{enumerate}[leftmargin=*]
+  \item 建立封面與文章資訊，確認學號、班級與姓名。
+  \item 設定章節、目錄、頁碼與交互參照。
+  \item 輸入正確圖檔，調整圖寬與圖說格式。
+  \item 建立表格並核對數字與欄位對齊。
+  \item 移除模板右側行號；保留程式碼區塊內的自動行號。
+  \item 連續編譯兩次，檢查 PDF 的溢位與目錄頁碼。
+\end{enumerate}
+
+\subsection{完整性與可重現性}
+
+交付工作目錄應包含主檔、章節檔、圖檔、必要類別檔與套件設定，以及最終 PDF。編譯產物如 \texttt{.aux}、\texttt{.toc}、\texttt{.log} 等可由原始碼重建，通常不需納入壓縮包，但正式繳交時可依課程規範保留或清除。
+
+\subsection{GitHub 版本控管}
+
+版本控管應至少包含三次有效 commit：一、建立文件與版面基礎；二、完成個人資訊、圖表與表格；三、驗證 XeLaTeX 編譯並整理最終交付檔。提交訊息應直接描述修改目的，避免使用「update」等無法辨識變更內容的訊息。
+
+\section{附註}
+
+\begin{itemize}[leftmargin=*]
+  \item 可使用 VS Code 編輯器環境進行撰寫。
+  \item 中文文件建議使用 XeLaTeX + MiKTeX 進行編譯。
+  \item 若加入程式碼，建議使用 \texttt{listings} 套件排版。
+  \item 完成後應另存並上傳 \texttt{413630152.zip} 壓縮檔。
+\end{itemize}
+
+\subsection*{作答完成檢核}
+
+\begin{enumerate}[leftmargin=*]
+  \item 文件至少達到五頁，章節層次清楚且目錄可正常顯示。
+  \item Article Title 已修改為「機器學習」。
+  \item 作者與作者註腳資訊已設定完整。
+  \item Fig1 與 Fig2 均配置淡江大學校徽區塊。
+  \item 論文右側未啟用行號；程式碼區塊保留自動行號。
+  \item Table 1 已依指定資料建立，待內容補齊後可立即驗證。
+  \item 最終使用 XeLaTeX 編譯並產生 PDF。
 \end{enumerate}
 
 \begin{thebibliography}{9}
-\bibitem{lee2004}
-李果正（Edward G. J. Lee），\textit{大家來學 LATEX}，Version 1.0，2004 年 3 月 8 日。本文僅以該講義作為概念參考，內容與例子另行撰寫。
+\bibitem{knuth1986}
+Donald E. Knuth, \textit{Computers and Typesetting, Volume A: The TeXbook}, Addison-Wesley, 1986.
+\bibitem{lamport1994}
+Leslie Lamport, \textit{LaTeX: A Document Preparation System}, 2nd edition, Addison-Wesley, 1994.
+\bibitem{latexproject}
+The LaTeX Project, ``LaTeX - A document preparation system,'' 2026.
 \end{thebibliography}
