@@ -22,33 +22,19 @@ Article Title 已設定為「機器學習」。第一作者姓名為曾彥綸，
 
 \subsection{圖片與圖說}
 
-以下兩張圖片均放置淡江大學 Logo 圖像，示範期刊論文中圖形與說明文字的版面配置。實際繳交時應將圖檔替換為最高解析度的正式校徽；目前的文字圖框可作為暫代圖，確保模板不依賴外部網路也能編譯。
+以下兩張圖片均放置淡江大學 Logo 圖像，示範期刊論文中圖形與說明文字的版面配置。圖檔來自淡江大學官方網站，可在 XeLaTeX 文件中直接引用。
 
 \begin{figure}[htbp]
   \centering
-  \fbox{\begin{minipage}{0.52\textwidth}
-    \centering
-    \vspace{0.35cm}
-    \textbf{TKU}\par
-    \vspace{0.15cm}
-    淡江大學\par
-    \vspace{0.35cm}
-  \end{minipage}}
-  \caption{淡江大學 Logo（Fig1 暫代圖框）}
+  \includegraphics[width=0.52\textwidth]{assets/tku-logo.jpg}
+  \caption{淡江大學 Logo（Fig1）}
   \label{fig:tku1}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \fbox{\begin{minipage}{0.52\textwidth}
-    \centering
-    \vspace{0.35cm}
-    \textbf{TKU}\par
-    \vspace{0.15cm}
-    TAMKANG UNIVERSITY\par
-    \vspace{0.35cm}
-  \end{minipage}}
-  \caption{淡江大學 Logo（Fig2 暫代圖框）}
+  \includegraphics[width=0.52\textwidth]{assets/tku-logo.jpg}
+  \caption{淡江大學 Logo（Fig2）}
   \label{fig:tku2}
 \end{figure}
 
