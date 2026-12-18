@@ -9,6 +9,7 @@
 *.synctex.gz
 *.toc
 *.out
+*.pdf
 
 # Build output
 *.log
